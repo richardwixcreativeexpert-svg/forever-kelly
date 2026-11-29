@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For Kelly ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #18002e, #5b1685, #a64ac9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.letter {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    max-width: 700px;
+    width: 100%;
+    padding: 45px 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 38px;
+    color: #ffd6ff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #f5c9ff;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.message {
+    font-size: 19px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.message p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    color: #ffd6ff;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ffb8ed;
+    color: #4b126d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.06);
+}
+
+.back {
+    display: block;
+    margin-top: 22px;
+    color: #ffd6ff;
+    text-decoration: none;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 600px) {
+    .letter {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="letter">
+
+    <div class="heart">💜</div>
+
+    <h1>My Dearest Kelly</h1>
+    <div class="subtitle">A little letter from my heart...</div>
+
+    <div class="message">
+
+        <p>My Beautiful Kelly,</p>
+
+        <p>
+        I may not always have the perfect words to express how I feel,
+        but I want you to know that you are someone truly special to me.
+        </p>
+
+        <p>
+        Your smile makes ordinary moments beautiful, your presence
+        brings happiness, and every little moment we share becomes
+        something worth remembering.
+        </p>
+
+        <p>
+        I created this little website just for you, not because I needed
+        a reason, but because you deserve something special.
+        Every page is a small reminder that you are appreciated,
+        cherished, and loved.
+        </p>
+
+        <p>
+        No matter how many days pass, I hope we keep creating beautiful
+        memories, laughing together, supporting each other, and choosing
+        happiness every single day.
+        </p>
+
+        <p>
+        Thank you for being you, Kelly. You mean more to me than
+        these few words can ever explain.
+        </p>
+
+    </div>
+
+    <div class="signature">
+        Forever yours,<br>
+        Richard ❤️
+    </div>
+
+    <button onclick="window.location.href='story.html'">
+        Continue Our Story 💕
+    </button>
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["💜", "❤️", "💕", "💗"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
