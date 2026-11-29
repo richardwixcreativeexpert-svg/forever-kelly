@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Kelly 💜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:linear-gradient(135deg,#10091f,#32134d,#170c2b);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+nav{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px 7%;
+ background:#10091fcc;
+}
+.logo{font-size:22px;color:#e4b6ff;font-weight:bold}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{
+ min-height:85vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:30px;
+}
+.content{max-width:750px}
+.heart{font-size:65px;animation:beat 1.5s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+h1{
+ font-family:Georgia,serif;
+ font-size:clamp(65px,12vw,110px);
+ color:#e7baff;margin:20px 0;
+}
+h1 span{display:block}
+p{
+ color:#e0c9ef;line-height:1.9;
+ font-size:16px;
+}
+.tag{letter-spacing:4px;font-size:11px;color:#dcaaff}
+button{
+ margin-top:30px;padding:16px 30px;
+ border:0;border-radius:40px;
+ background:linear-gradient(90deg,#984ce0,#e28de8);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;box-shadow:0 5px 30px #b05cff55;
+}
+button:hover{transform:scale(1.05)}
+footer{text-align:center;padding:20px;color:#c5a7dc}
+.floating{
+ position:fixed;bottom:-30px;
+ animation:float 7s linear forwards;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">💜 FOREVER KELLY</div>
+ <a href="letter.html">Love Letter 💌</a>
+</nav>
+
+<section class="hero">
+ <div class="content">
+  <div class="heart">💜</div>
+  <div class="tag">A SPECIAL MESSAGE FOR SOMEONE SPECIAL</div>
+  <h1>My Beautiful<span>Kelly</span></h1>
+  <p>
+   Somewhere between all the stars in the universe,
+   life gave me a reason to smile.
+   That reason is you.
+   <br><br>
+   I created this little corner of the internet
+   especially for you, to remind you how precious
+   and special you are to me.
+  </p>
+  <button onclick="location.href='letter.html'">
+   OPEN YOUR SURPRISE 💌
+  </button>
+  <p style="margin-top:35px;font-size:13px">
+   Made with endless love by Richard ❤️
+  </p>
+ </div>
+</section>
+
+<footer>
+ Forever has a beautiful sound when it includes you. 💜
+</footer>
+
+<script>
+function heart(){
+ const h=document.createElement('div');
+ h.className='floating';
+ h.textContent=['💜','💕','💗','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(18+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,800);
+</script>
+
+</body>
+</html>
