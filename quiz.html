@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Quiz 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: linear-gradient(135deg, #19002e, #58147e, #a64ac9);
+}
+
+.quiz {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 35px;
+    color: #ffd6ff;
+    margin-bottom: 12px;
+}
+
+.intro {
+    color: #f9d9ff;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.progress {
+    height: 9px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ffb8ed;
+    transition: 0.3s;
+}
+
+.question-number {
+    color: #ffcdf4;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 23px;
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.options {
+    display: grid;
+    gap: 13px;
+}
+
+.option {
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.option:hover:not(:disabled) {
+    background: rgba(255,184,237,0.3);
+    transform: scale(1.02);
+}
+
+.option.correct {
+    background: #237b50;
+    border-color: #72e6a7;
+}
+
+.option.wrong {
+    background: #9b3158;
+    border-color: #ff9cb8;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    min-height: 35px;
+    margin-top: 20px;
+    color: #ffd6ff;
+    line-height: 1.6;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ffb8ed;
+    color: #4b126d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: white;
+}
+
+#nextBtn {
+    display: none;
+}
+
+.result {
+    display: none;
+}
+
+.result h2 {
+    color: #ffd6ff;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.score {
+    font-size: 55px;
+    color: #ffb8ed;
+    margin: 20px 0;
+}
+
+.result p {
+    line-height: 1.8;
+}
+
+.back {
+    display: block;
+    color: #ffd6ff;
+    margin-top: 25px;
+    text-decoration: none;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz">
+
+    <h1>How Well Do You Know Us? 💜</h1>
+
+    <p class="intro">
+        My beautiful Kelly, let's have some fun!
+        Answer these little questions and see your score.
+    </p>
+
+    <div id="game">
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-number" id="questionNumber"></div>
+
+        <div class="question" id="question"></div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button id="nextBtn" onclick="nextQuestion()">
+            Next Question 💕
+        </button>
+
+    </div>
+
+    <div class="result" id="result">
+        <h2>Quiz Completed! 🎉</h2>
+
+        <div class="score" id="score"></div>
+
+        <p id="resultMessage"></p>
+
+        <p style="margin-top:20px;color:#ffd6ff;">
+            No matter your score, you will always be special to me, Kelly. ❤️
+        </p>
+
+        <button onclick="restartQuiz()">Play Again 🔄</button>
+
+        <br>
+
+        <button onclick="window.location.href='surprise.html'">
+            Open Your Surprise 🎁
+        </button>
+    </div>
+
+    <a class="back" href="music.html">← Back to Our Music</a>
+
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Who created this special website?",
+        options: ["Kelly", "Richard", "A computer", "Nobody"],
+        answer: 1,
+        message: "Of course! Richard made this just for you. ❤️"
+    },
+    {
+        question: "What is the name of this website?",
+        options: ["Love Forever", "Kelly's World", "Forever Kelly", "Sweet Hearts"],
+        answer: 2,
+        message: "Forever Kelly! The name says it all. 💜"
+    },
+    {
+        question: "What colour is the romantic theme?",
+        options: ["Blue", "Purple", "Green", "Yellow"],
+        answer: 1,
+        message: "Purple looks beautiful, just like this little surprise. 💜"
+    },
+    {
+        question: "What does Richard want for you?",
+        options: ["Happiness", "Sadness", "Worries", "Nothing"],
+        answer: 0,
+        message: "Your happiness matters! 😊"
+    },
+    {
+        question: "What makes this website special?",
+        options: ["It is a shopping site", "It is a news site", "It was created for Kelly", "It is a game shop"],
+        answer: 2,
+        message: "Exactly! This whole website is dedicated to you. ❤️"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + (currentQuestion + 1) + " OF " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("progressBar").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => selectAnswer(index, button);
+
+        options.appendChild(button);
+    });
+}
+
+function selectAnswer(index, selectedButton) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === q.answer) {
+        score++;
+        selectedButton.classList.add("correct");
+        document.getElementById("feedback").textContent =
+            "Correct! 💜 " + q.message;
+    } else {
+        selectedButton.classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+        document.getElementById("feedback").textContent =
+            "Not quite! " + q.message;
+    }
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    document.getElementById("nextBtn").textContent =
+        currentQuestion === questions.length - 1
+        ? "See My Result ❤️"
+        : "Next Question 💕";
+}
+
+function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    let message = "";
+
+    if (score === 5) {
+        message = "Perfect score! You're amazing, Kelly! 🏆💜";
+    } else if (score >= 3) {
+        message = "Wonderful job! You did beautifully! 💕";
+    } else {
+        message = "Aww! Don't worry. The best part is enjoying this little game together! ❤️";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    document.getElementById("progressBar").style.width = "100%";
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    showQuestion();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["💜", "❤️", "💕", "💗"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+
+showQuestion();
+</script>
+
+</body>
+</html>
