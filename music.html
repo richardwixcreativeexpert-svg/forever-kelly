@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Romantic Music ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #19002e, #58147e, #a64ac9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.music-container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    padding: 40px 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffd6ff;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #f9d9ff;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.album {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb8ed, #8d36bc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    box-shadow: 0 0 35px rgba(255,184,237,0.4);
+    border: 7px solid rgba(255,255,255,0.3);
+}
+
+.album.playing {
+    animation: rotate 8s linear infinite;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.track-title {
+    font-size: 23px;
+    color: #ffd6ff;
+    margin-bottom: 8px;
+}
+
+.artist {
+    color: #f4c8ff;
+    margin-bottom: 25px;
+}
+
+audio {
+    width: 100%;
+    margin: 10px 0 20px;
+    accent-color: #ffb8ed;
+}
+
+.message {
+    background: rgba(255,255,255,0.1);
+    padding: 22px;
+    border-radius: 15px;
+    line-height: 1.8;
+    color: #fff0ff;
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 27px;
+    border: none;
+    border-radius: 30px;
+    background: #ffb8ed;
+    color: #4b126d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.06);
+}
+
+.back {
+    display: block;
+    margin-top: 22px;
+    color: #ffd6ff;
+    text-decoration: none;
+}
+
+.note {
+    font-size: 13px;
+    color: #f3d4ff;
+    margin-top: 15px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .album {
+        width: 180px;
+        height: 180px;
+        font-size: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="music-container">
+
+    <h1>Our Little Love Playlist 💜</h1>
+
+    <p class="subtitle">
+        Some feelings are too beautiful for words.
+        Sometimes, music says everything.
+    </p>
+
+    <div class="album" id="album">💜</div>
+
+    <div class="track-title">A Song For My Kelly</div>
+    <div class="artist">Dedicated with love by Richard ❤️</div>
+
+    <!-- Replace the audio URL below with your own MP3 link -->
+    <audio id="music" controls preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <p class="note">
+        Press play to listen. Music may take a moment to load.
+    </p>
+
+    <div class="message">
+        <h3 style="color:#ffd6ff; margin-bottom:12px;">
+            A Message For You 💌
+        </h3>
+
+        Kelly, whenever you listen to this song,
+        remember that someone is thinking about you
+        and wishing you endless happiness.
+
+        You are a beautiful part of my world,
+        and I hope this little melody makes you smile.
+    </div>
+
+    <button onclick="window.location.href='quiz.html'">
+        Let's Play a Love Quiz 💕
+    </button>
+
+    <a class="back" href="memories.html">← Back to Our Memories</a>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const album = document.getElementById("album");
+
+music.addEventListener("play", () => {
+    album.classList.add("playing");
+});
+
+music.addEventListener("pause", () => {
+    album.classList.remove("playing");
+});
+
+music.addEventListener("ended", () => {
+    album.classList.remove("playing");
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+
+    heart.innerHTML = ["💜", "❤️", "💕", "💗"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
